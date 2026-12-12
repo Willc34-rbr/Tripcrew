@@ -229,10 +229,10 @@ body{min-height:100dvh}
     gap:18px;
     align-items:start;
   }
-  #home>.halloween-banner{grid-column:1 / -1;width:100%;margin:0;padding:12px 16px;min-height:54px;flex-direction:row;align-items:center;justify-content:space-between}
-  #home>.halloween-banner>div:first-child{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
-  #home>.halloween-banner>div:first-child br{display:none}
-  #home>.halloween-banner .spooky{margin-left:auto;flex:0 0 auto}
+  #home>.season-banner{grid-column:1 / -1;width:100%;margin:0;padding:12px 16px;min-height:54px;flex-direction:row;align-items:center;justify-content:space-between}
+  #home>.season-banner>div:first-child{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+  #home>.season-banner>div:first-child br{display:none}
+  #home>.season-banner .season-icons{margin-left:auto;flex:0 0 auto}
   #home>.hero{grid-column:1 / -1;margin:0}
   #home>.train-timer{grid-column:1 / -1;margin-top:0}
   #home>.home-quick{grid-column:1 / -1;margin-top:2px}
@@ -313,133 +313,108 @@ body{min-height:100dvh}
 
 
 /* =========================================================
-   TripCrew Halloween Edition — seasonal visual layer only.
-   Mobile layout is intentionally preserved.
+   TripCrew Automatic Seasonal Edition.
+   Mobile layout is intentionally preserved; only the visual layer changes.
+   Seasons change automatically by month with an October Halloween variation.
    ========================================================= */
-#halloween-toggle{position:absolute;opacity:0;pointer-events:none}
+#season-toggle{position:absolute;opacity:0;pointer-events:none}
 
-body.halloween-mode{
-  --brand:#f97316;
-  --brand2:#a855f7;
-  --appgrad1:#fff7ed;
-  --soft:#fff7ed;
+body.seasonal-mode{
+  --season-a:#38bdf8;
+  --season-b:#6366f1;
+  --season-hero-1:#0f172a;
+  --season-hero-2:#1e3a8a;
+  --season-hero-3:#0e7490;
+  --season-banner-1:#eff6ff;
+  --season-banner-2:#ecfeff;
+  --season-banner-border:#bae6fd;
+  --season-banner-text:#075985;
+  --brand:var(--season-a);
+  --brand2:var(--season-b);
 }
-body.halloween-mode .app{
+body.season-winter{
+  --season-a:#38bdf8;--season-b:#6366f1;
+  --season-hero-1:#0f172a;--season-hero-2:#1e3a8a;--season-hero-3:#0e7490;
+  --season-banner-1:#eff6ff;--season-banner-2:#ecfeff;--season-banner-border:#bae6fd;--season-banner-text:#075985;
+}
+body.season-spring{
+  --season-a:#22c55e;--season-b:#ec4899;
+  --season-hero-1:#052e16;--season-hero-2:#166534;--season-hero-3:#9d174d;
+  --season-banner-1:#f0fdf4;--season-banner-2:#fdf2f8;--season-banner-border:#bbf7d0;--season-banner-text:#166534;
+}
+body.season-summer{
+  --season-a:#f59e0b;--season-b:#06b6d4;
+  --season-hero-1:#164e63;--season-hero-2:#0e7490;--season-hero-3:#b45309;
+  --season-banner-1:#fffbeb;--season-banner-2:#ecfeff;--season-banner-border:#fde68a;--season-banner-text:#92400e;
+}
+body.season-fall{
+  --season-a:#d97706;--season-b:#b45309;
+  --season-hero-1:#451a03;--season-hero-2:#7c2d12;--season-hero-3:#92400e;
+  --season-banner-1:#fff7ed;--season-banner-2:#fffbeb;--season-banner-border:#fed7aa;--season-banner-text:#9a3412;
+}
+body.season-halloween{
+  --season-a:#f97316;--season-b:#a855f7;
+  --season-hero-1:#17101f;--season-hero-2:#3b164f;--season-hero-3:#9a3412;
+  --season-banner-1:#fff7ed;--season-banner-2:#faf5ff;--season-banner-border:#fed7aa;--season-banner-text:#7c2d12;
+}
+body.seasonal-mode .app{
   background:
-    radial-gradient(circle at 12% 3%,rgba(249,115,22,.11),transparent 23%),
-    radial-gradient(circle at 88% 10%,rgba(168,85,247,.09),transparent 25%),
+    radial-gradient(circle at 12% 3%,color-mix(in srgb,var(--season-a) 12%,transparent),transparent 23%),
+    radial-gradient(circle at 88% 10%,color-mix(in srgb,var(--season-b) 10%,transparent),transparent 25%),
     linear-gradient(180deg,var(--appgrad1) 0,var(--appgrad2) 230px);
 }
-body.halloween-mode .eyebrow{color:#f97316}
-body.halloween-mode .hero{
-  background:linear-gradient(135deg,#17101f 0%,#3b164f 48%,#9a3412 100%);
-  box-shadow:0 20px 50px rgba(88,28,135,.18),0 10px 30px rgba(249,115,22,.12);
+body.seasonal-mode .eyebrow{color:var(--season-a)}
+body.seasonal-mode .hero{
+  background:linear-gradient(135deg,var(--season-hero-1) 0%,var(--season-hero-2) 52%,var(--season-hero-3) 100%);
+  box-shadow:0 20px 50px color-mix(in srgb,var(--season-b) 16%,transparent),0 10px 30px color-mix(in srgb,var(--season-a) 12%,transparent);
 }
-body.halloween-mode .hero:after{
-  width:190px;height:190px;right:-60px;top:-70px;
-  background:radial-gradient(circle,rgba(251,146,60,.22),rgba(255,255,255,.04) 60%,transparent 61%);
-}
-body.halloween-mode .hero:before{
-  content:"🦇   ✦   🦇";
-  position:absolute;
-  right:18px;
-  top:12px;
-  font-size:14px;
-  letter-spacing:7px;
-  opacity:.65;
-  z-index:1;
-  transform:rotate(-4deg);
-}
-body.halloween-mode .hero p,body.halloween-mode .countdown span,body.halloween-mode .stat span{color:#fed7aa}
-body.halloween-mode .stat{background:rgba(255,255,255,.10);border:1px solid rgba(251,146,60,.13)}
-body.halloween-mode .card,body.halloween-mode .tap,body.halloween-mode .gear{
-  box-shadow:0 8px 28px rgba(88,28,135,.055);
-}
-body.halloween-mode .tap:hover{border-color:rgba(249,115,22,.35)}
-body.halloween-mode .progress>div{background:linear-gradient(90deg,#f97316,#a855f7)}
-body.halloween-mode .timeline-item:before{background:#f97316}
-body.halloween-mode .avatar{background:#ffedd5;color:#9a3412}
-body.halloween-mode .info{background:#f3e8ff;color:#7e22ce}
-body.halloween-mode .notice{background:#fff7ed;border-color:#fdba74;color:#9a3412}
-body.halloween-mode .emptybtn,body.halloween-mode .primary-button{background:linear-gradient(135deg,#ea580c,#9333ea)}
-body.halloween-mode .bottom{border-top-color:rgba(249,115,22,.22)}
-body.halloween-mode .nav:active{background:#fff7ed;color:#ea580c}
-body.halloween-mode .desktop-sidebar{border-color:rgba(249,115,22,.22)}
-body.halloween-mode .desktop-nav a:hover,body.halloween-mode .desktop-sidebar-footer a:hover{background:#fff7ed}
-body.halloween-mode .desktop-nav-label{color:#c2410c}
+body.seasonal-mode .hero:after{width:190px;height:190px;right:-60px;top:-70px;background:radial-gradient(circle,color-mix(in srgb,var(--season-a) 24%,transparent),rgba(255,255,255,.04) 60%,transparent 61%)}
+body.seasonal-mode .hero:before{content:var(--season-hero-icons,"✦");position:absolute;right:18px;top:12px;font-size:14px;letter-spacing:7px;opacity:.72;z-index:1;transform:rotate(-4deg)}
+body.season-winter{--season-hero-icons:"❄️   ✦   ❄️"}
+body.season-spring{--season-hero-icons:"🌸   ✦   🌿"}
+body.season-summer{--season-hero-icons:"☀️   ✦   🌊"}
+body.season-fall{--season-hero-icons:"🍂   ✦   🍁"}
+body.season-halloween{--season-hero-icons:"🦇   ✦   👻"}
+body.seasonal-mode .hero p,body.seasonal-mode .countdown span,body.seasonal-mode .stat span{color:#e0f2fe}
+body.season-spring .hero p,body.season-spring .countdown span,body.season-spring .stat span{color:#dcfce7}
+body.season-summer .hero p,body.season-summer .countdown span,body.season-summer .stat span{color:#fef3c7}
+body.season-fall .hero p,body.season-fall .countdown span,body.season-fall .stat span,body.season-halloween .hero p,body.season-halloween .countdown span,body.season-halloween .stat span{color:#fed7aa}
+body.seasonal-mode .stat{background:rgba(255,255,255,.10);border:1px solid color-mix(in srgb,var(--season-a) 14%,transparent)}
+body.seasonal-mode .card,body.seasonal-mode .tap,body.seasonal-mode .gear{box-shadow:0 8px 28px color-mix(in srgb,var(--season-b) 6%,transparent)}
+body.seasonal-mode .tap:hover{border-color:color-mix(in srgb,var(--season-a) 36%,transparent)}
+body.seasonal-mode .progress>div{background:linear-gradient(90deg,var(--season-a),var(--season-b))}
+body.seasonal-mode .timeline-item:before{background:var(--season-a)}
+body.seasonal-mode .emptybtn,body.seasonal-mode .primary-button{background:linear-gradient(135deg,var(--season-a),var(--season-b))}
+body.seasonal-mode .bottom{border-top-color:color-mix(in srgb,var(--season-a) 22%,transparent)}
+body.seasonal-mode .desktop-sidebar{border-color:color-mix(in srgb,var(--season-a) 22%,transparent)}
+body.seasonal-mode .desktop-nav-label{color:var(--season-a)}
+body.seasonal-mode:has(#dark-toggle:checked){--bg:#080d16;--surface:#101827;--ink:#f8fafc;--muted:#b8c3d6;--line:#253047;--topbar:rgba(8,13,22,.92);--appgrad1:#0b1322;--appgrad2:#080d16;--card:#101827;--soft:#162238;--input:#0c1422}
 
-body.halloween-mode:has(#dark-toggle:checked){
-  --bg:#09070d;
-  --surface:#15101b;
-  --ink:#fff7ed;
-  --muted:#c4b5c9;
-  --line:#35263d;
-  --brand:#fb923c;
-  --brand2:#c084fc;
-  --topbar:rgba(9,7,13,.91);
-  --appgrad1:#160d1d;
-  --appgrad2:#09070d;
-  --card:#15101b;
-  --soft:#211327;
-  --input:#100b15;
-}
-body.halloween-mode:has(#dark-toggle:checked) .hero{background:linear-gradient(135deg,#09070d,#321445 54%,#7c2d12)}
-body.halloween-mode:has(#dark-toggle:checked) .avatar{background:#43230f;color:#fdba74}
-body.halloween-mode:has(#dark-toggle:checked) .info{background:#2e1741;color:#d8b4fe}
-body.halloween-mode:has(#dark-toggle:checked) .notice{background:#2a1408;border-color:#7c2d12;color:#fdba74}
-body.halloween-mode:has(#dark-toggle:checked) .desktop-nav a:hover,body.halloween-mode:has(#dark-toggle:checked) .desktop-sidebar-footer a:hover{background:#24152c}
-body.halloween-mode:has(#dark-toggle:checked) .nav:active{background:#24152c;color:#fb923c}
+.season-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:11px 13px;border-radius:16px;background:linear-gradient(90deg,var(--season-banner-1),var(--season-banner-2));border:1px solid var(--season-banner-border);color:var(--season-banner-text);font-size:12px;font-weight:800}
+.season-banner strong{font-size:13px;color:var(--season-banner-text)}
+.season-banner .season-icons{white-space:nowrap;font-size:18px;letter-spacing:3px}
+body:not(.seasonal-mode) .season-banner{display:none}
+body.seasonal-mode:has(#dark-toggle:checked) .season-banner{background:linear-gradient(90deg,color-mix(in srgb,var(--season-a) 14%,#101827),color-mix(in srgb,var(--season-b) 14%,#101827));border-color:color-mix(in srgb,var(--season-a) 34%,#253047);color:#e2e8f0}
+body.seasonal-mode:has(#dark-toggle:checked) .season-banner strong{color:#f8fafc}
 
-.halloween-banner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:12px;
-  padding:10px 12px;
-  border-radius:16px;
-  background:linear-gradient(90deg,#fff7ed,#faf5ff);
-  border:1px solid #fed7aa;
-  color:#7c2d12;
-  font-size:12px;
-  font-weight:800;
-}
-.halloween-banner strong{font-size:13px;color:#7c2d12}
-.halloween-banner .spooky{white-space:nowrap;font-size:17px;letter-spacing:3px}
-body:not(.halloween-mode) .halloween-banner{display:none}
-body.halloween-mode:has(#dark-toggle:checked) .halloween-banner{background:linear-gradient(90deg,#281509,#24132e);border-color:#7c2d12;color:#fdba74}
-body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fed7aa}
+.trip-ready-banner{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:13px 14px;border-radius:17px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #bbf7d0;color:#166534}
+.trip-ready-banner .ready-icon{width:38px;height:38px;border-radius:12px;background:#dcfce7;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.trip-ready-banner strong{display:block;font-size:14px}.trip-ready-banner span{display:block;margin-top:2px;font-size:12px;color:#15803d}
+body:has(#dark-toggle:checked) .trip-ready-banner{background:linear-gradient(135deg,#0d2a20,#10261d);border-color:#166534;color:#bbf7d0}
+body:has(#dark-toggle:checked) .trip-ready-banner .ready-icon{background:#123c2b}body:has(#dark-toggle:checked) .trip-ready-banner span{color:#86efac}
 
-.halloween-switch{width:54px;height:32px;border-radius:999px;background:#cbd5e1;position:relative;display:block;cursor:pointer;flex:0 0 auto;transition:.2s}
-.halloween-switch:after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(15,23,42,.2);transition:.2s}
-#halloween-toggle:checked~.app .halloween-switch{background:linear-gradient(90deg,#f97316,#a855f7)}
-#halloween-toggle:checked~.app .halloween-switch:after{transform:translateX(22px)}
+.season-switch{width:54px;height:32px;border-radius:999px;background:#cbd5e1;position:relative;display:block;cursor:pointer;flex:0 0 auto;transition:.2s}
+.season-switch:after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(15,23,42,.2);transition:.2s}
+#season-toggle:checked~.app .season-switch{background:linear-gradient(90deg,var(--season-a),var(--season-b))}
+#season-toggle:checked~.app .season-switch:after{transform:translateX(22px)}
 
-@media (prefers-reduced-motion:no-preference){
-  body.halloween-mode .hero:before{animation:tripcrew-bat-float 4.8s ease-in-out infinite}
-  @keyframes tripcrew-bat-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(4px) rotate(2deg)}}
-}
-
-@media (min-width:1100px){
-  body.halloween-mode .desktop-sidebar:before{
-    content:"🎃 Halloween Edition";
-    display:block;
-    margin:0 0 12px;
-    padding:8px 10px;
-    border-radius:12px;
-    background:linear-gradient(90deg,#fff7ed,#faf5ff);
-    color:#9a3412;
-    font-size:11px;
-    font-weight:900;
-    letter-spacing:.04em;
-  }
-  body.halloween-mode:has(#dark-toggle:checked) .desktop-sidebar:before{background:linear-gradient(90deg,#281509,#24132e);color:#fdba74}
-}
+@media (prefers-reduced-motion:no-preference){body.seasonal-mode .hero:before{animation:tripcrew-season-float 4.8s ease-in-out infinite}@keyframes tripcrew-season-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(4px) rotate(2deg)}}}
+@media (min-width:1100px){body.seasonal-mode .desktop-sidebar:before{content:attr(data-season-label);display:block;margin:0 0 12px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,var(--season-banner-1),var(--season-banner-2));color:var(--season-banner-text);font-size:11px;font-weight:900;letter-spacing:.04em}body.seasonal-mode:has(#dark-toggle:checked) .desktop-sidebar:before{background:linear-gradient(90deg,color-mix(in srgb,var(--season-a) 14%,#101827),color-mix(in srgb,var(--season-b) 14%,#101827));color:#f8fafc}}
 
 </style>
 </head>
 <body>
-<input id="halloween-toggle" type="checkbox">
+<input id="season-toggle" type="checkbox">
 <input id="dark-toggle" type="checkbox" aria-label="Dark mode">
 <div class="app">
 <header class="topbar"><div><p class="eyebrow">TRIPCREW</p><h1 id="trip-header-name">Seattle 2027</h1></div><a class="gear" href="#settings" aria-label="Settings">⚙️</a></header>
@@ -462,34 +437,35 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
 </aside>
 
 <section id="home" class="screen">
-  <div class="halloween-banner" aria-label="Halloween theme active"><div><strong>🎃 TripCrew Halloween Edition</strong><br><span>Seasonal look, same Seattle trip.</span></div><div class="spooky" aria-hidden="true">🦇 ✦ 👻</div></div>
-<div class="hero"><div class="hero-row"><div><h2 id="trip-home-destination">Seattle, WA</h2><p id="trip-home-dates">Jul 31 – Aug 15, 2027</p></div><div class="countdown"><strong id="trip-days">323</strong><span>days to go</span></div></div><div class="stats"><div class="stat"><strong id="trip-home-traveler-count">7</strong><span>travelers</span></div><div class="stat"><strong>$11.4–15.6K</strong><span>trip estimate</span></div><div class="stat"><strong>2/3</strong><span>deadlines done</span></div></div></div>
+  <div class="season-banner" aria-label="Automatic seasonal theme"><div><strong id="season-title">❄️ TripCrew Winter Edition</strong><br><span id="season-subtitle">Seasonal look changes automatically throughout the year.</span></div><div id="season-icons" class="season-icons" aria-hidden="true">❄️ ✦ ☕</div></div>
+  <div class="trip-ready-banner"><div class="ready-icon">✓</div><div><strong>Seattle 2027 is greenlit</strong><span>Airbnb secured. All major booking deadlines are complete — now the countdown does the work.</span></div></div>
+<div class="hero"><div class="hero-row"><div><h2 id="trip-home-destination">Seattle, WA</h2><p id="trip-home-dates">Jul 31 – Aug 15, 2027</p></div><div class="countdown"><strong id="trip-days">323</strong><span>days to go</span></div></div><div class="stats"><div class="stat"><strong id="trip-home-traveler-count">7</strong><span>travelers</span></div><div class="stat"><strong>$11.4–15.6K</strong><span>trip estimate</span></div><div class="stat"><strong>3/3</strong><span>deadlines done</span></div></div></div>
   <div class="train-timer" aria-label="Countdown to train departure"><div class="train-timer-head"><strong>🚆 Train departure countdown</strong><span>Jul 31, 2027<br>4:00 AM Pacific</span></div><div class="timer-grid"><div class="timer-box"><strong id="train-days">322</strong><span>Days</span></div><div class="timer-box"><strong id="train-hours">16</strong><span>Hours</span></div><div class="timer-box"><strong id="train-minutes">06</strong><span>Minutes</span></div><div class="timer-box"><strong id="train-seconds">11</strong><span>Seconds</span></div></div><div class="timer-note" id="train-timer-note">Confirmed departure: July 31, 2027 at 4:00 AM Pacific. If this preview blocks live updates, these numbers are a snapshot; the hosted app will tick every second.</div></div>
   <div class="section home-quick"><div class="section-head"><h3>Quick access</h3></div><div class="grid2"><a class="tap quick" href="#expenses"><div class="emoji">💳</div><div><strong>Expenses</strong><br><span>Budget & funding</span></div></a><a class="tap quick" href="#bookings"><div class="emoji">🎟️</div><div><strong>Bookings</strong><br><span>Car, train & stay</span></div></a><a class="tap quick" href="#planning"><div class="emoji">💡</div><div><strong>Planning</strong><br><span>Seattle ideas</span></div></a><a class="tap quick" href="#itinerary"><div class="emoji">🗓️</div><div><strong>Itinerary</strong><br><span>Confirmed plans</span></div></a><a class="tap quick" href="#voting"><div class="emoji">🗳️</div><div><strong>Voting</strong><br><span>Group decisions</span></div></a><a class="tap quick" href="#activity"><div class="emoji">📣</div><div><strong>Activity</strong><br><span>What changed</span></div></a><a class="tap quick" href="#manage-expenses"><div class="emoji">💰</div><div><strong>Budget</strong><br><span>Edit estimates & actuals</span></div></a></div></div>
-  <div class="section home-deadlines"><div class="section-head"><h3>Deadlines</h3><a class="seeall" href="#deadlines">See all</a></div><a class="tap" href="#deadlines"><div class="row"><div><strong>2 of 3 complete</strong><div class="muted" id="home-amtrak-deadline">Airbnb is next • Date TBD</div></div><span class="badge success">67%</span></div><div class="progress"><div style="width:67%"></div></div></a></div>
+  <div class="section home-deadlines"><div class="section-head"><h3>Deadlines</h3><a class="seeall" href="#deadlines">See all</a></div><a class="tap" href="#deadlines"><div class="row"><div><strong>3 of 3 complete</strong><div class="muted" id="home-amtrak-deadline">All major booking deadlines complete • Ready to go</div></div><span class="badge success">100%</span></div><div class="progress"><div style="width:100%"></div></div></a></div>
   <div class="section home-travelers"><div class="section-head"><h3>Travelers</h3><a class="seeall" href="#travelers">See all</a></div><a class="tap" href="#travelers"><div class="row"><div class="row-start"><div class="avatar">7</div><div><strong>Traveler 1–7</strong><div class="muted">7 confirmed travelers</div></div></div><span class="badge success">Confirmed</span></div></a></div>
 <a class="primary-button" href="#manage-deadlines" style="display:block;text-align:center;margin-top:12px;text-decoration:none">Manage deadlines</a></section>
 <section id="travelers" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Travelers</h2><p class="screen-sub" id="travelers-summary">Traveler profiles, confirmation, and shared contributions.</p><a class="tap" href="#traveler-1"><div class="row"><div class="row-start"><div class="avatar">T1</div><div><strong data-traveler-name="1">Traveler 1</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-2"><div class="row"><div class="row-start"><div class="avatar">T2</div><div><strong data-traveler-name="2">Traveler 2</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-3"><div class="row"><div class="row-start"><div class="avatar">T3</div><div><strong data-traveler-name="3">Traveler 3</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-4"><div class="row"><div class="row-start"><div class="avatar">T4</div><div><strong data-traveler-name="4">Traveler 4</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-5"><div class="row"><div class="row-start"><div class="avatar">T5</div><div><strong data-traveler-name="5">Traveler 5</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-6"><div class="row"><div class="row-start"><div class="avatar">T6</div><div><strong data-traveler-name="6">Traveler 6</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a><a class="tap" href="#traveler-7"><div class="row"><div class="row-start"><div class="avatar">T7</div><div><strong data-traveler-name="7">Traveler 7</strong><div class="muted">Confirmed traveler • Turo paid</div></div></div><span class="badge success">Confirmed</span></div></a></section>
-<section id="expenses" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Expenses</h2><p class="screen-sub">Confirmed costs and planning estimates.</p><div class="cat-grid"><a class="tap cat" href="#transport"><div class="emoji">🚆</div><div><strong>Transport</strong><br><small>$2,511 committed • Amtrak return pending</small></div></a><a class="tap cat" href="#lodging"><div class="emoji">🏠</div><div><strong>Lodging</strong><br><small>$3,000–$5,000 estimate</small></div></a><a class="tap cat" href="#food"><div class="emoji">🍽️</div><div><strong>Food</strong><br><small>$3,000–$4,500 group estimate</small></div></a><a class="tap cat" href="#activities"><div class="emoji">🎡</div><div><strong>Activities</strong><br><small>No expenses yet</small></div></a></div><div class="section"><a class="primary-button" href="#manage-expenses" style="display:block;text-align:center;text-decoration:none">Manage budget & actuals</a><a class="secondary-button" href="#contributions" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Traveler contributions</a></div></section>
-<section id="transport" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Transport</h2><p class="screen-sub">Turo paid + Amtrak outbound secured; return to San Diego still pending.</p><a class="tap" href="#turo"><div class="row"><div><strong>Turo • 2018 Dodge Grand Caravan</strong><div class="muted">Fully paid • 7/7 funded</div></div><div class="money">$1,440</div></div></a><a class="tap" href="#amtrak"><div class="row"><div><strong>Amtrak outbound</strong><div class="muted">San Diego → Los Angeles → Seattle • return pending</div></div><div class="money">$1,071</div></div></a></section>
-<section id="lodging" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Lodging</h2><p class="screen-sub">Airbnb is still in planning.</p><a class="tap" href="#airbnb"><div class="row"><div><strong>Airbnb</strong><div class="muted">Group-funded • booking date TBD</div></div><div class="money">$3–5K</div></div></a></section>
+<section id="expenses" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Expenses</h2><p class="screen-sub">Confirmed costs and planning estimates.</p><div class="card"><div class="kv"><span>Confirmed major costs</span><strong>$6,116</strong></div><div class="kv"><span>Per traveler if split evenly</span><strong>$873.71</strong></div><div class="muted" style="margin-top:8px">Amtrak $1,071 + Turo $1,440 + Airbnb $3,605.</div></div><div class="cat-grid"><a class="tap cat" href="#transport"><div class="emoji">🚆</div><div><strong>Transport</strong><br><small>$2,511 committed • core transport secured</small></div></a><a class="tap cat" href="#lodging"><div class="emoji">🏠</div><div><strong>Lodging</strong><br><small>Airbnb booked • $3,605 total • 14 nights</small></div></a><a class="tap cat" href="#food"><div class="emoji">🍽️</div><div><strong>Food</strong><br><small>$3,000–$4,500 group estimate</small></div></a><a class="tap cat" href="#activities"><div class="emoji">🎡</div><div><strong>Activities</strong><br><small>No expenses yet</small></div></a></div><div class="section"><a class="primary-button" href="#manage-expenses" style="display:block;text-align:center;text-decoration:none">Manage budget & actuals</a><a class="secondary-button" href="#contributions" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Traveler contributions</a></div></section>
+<section id="transport" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Transport</h2><p class="screen-sub">Turo paid + Amtrak outbound secured. Current Amtrak purchase covers the outbound journey.</p><a class="tap" href="#turo"><div class="row"><div><strong>Turo • 2018 Dodge Grand Caravan</strong><div class="muted">Fully paid • 7/7 funded</div></div><div class="money">$1,440</div></div></a><a class="tap" href="#amtrak"><div class="row"><div><strong>Amtrak outbound</strong><div class="muted">San Diego → Los Angeles → Seattle • outbound secured</div></div><div class="money">$1,071</div></div></a></section>
+<section id="lodging" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Lodging</h2><p class="screen-sub">Seattle stay is secured • $3,605 total for 14 nights.</p><a class="tap" href="#airbnb"><div class="row"><div><strong>Airbnb</strong><div class="muted">14 nights • $3,605 total • $515 per traveler</div></div><span class="badge success">Secured</span></div></a></section>
 <section id="food" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Food</h2><p class="screen-sub">Estimated food budget for 7 travelers over about two weeks, with two planned grocery runs and selective dining out.</p><div class="card"><div class="kv"><span>Group estimate</span><strong>$3,000–$4,500</strong></div><div class="kv"><span>Per person</span><strong>~$430–$645</strong></div><div class="kv"><span>Per person / day</span><strong>~$31–$46</strong></div><div class="kv"><span>Planning style</span><strong>Grocery-forward + selective dining out</strong></div></div><div class="card"><strong>How this estimate works</strong><p class="muted">This assumes two substantial grocery runs for breakfasts, snacks, drinks and several meals at the Airbnb, with the group still eating out selectively during the trip. It is a planning estimate, not a spending requirement.</p></div></section>
 <section id="activities" class="screen"><a class="back" href="#expenses">‹ Expenses</a><h2 class="screen-title">Activities</h2><p class="screen-sub">No activity expenses yet.</p><div class="card"><strong>Nothing here yet</strong><p class="muted">Your group can add activities later.</p></div></section>
 <section id="turo" class="screen"><a class="back" href="#transport">‹ Transport</a><div class="detail-hero"><div class="emoji">🚙</div><h2>Turo Car Rental</h2><div class="muted">2018 Dodge Grand Caravan</div></div><div class="section card"><div class="kv"><span>Total</span><strong>$1,440</strong></div><div class="kv"><span>Funding</span><strong>7/7 travelers</strong></div><div class="kv"><span>Balance</span><strong>$0</strong></div><div class="kv"><span>Status</span><span class="badge success">Paid & booked</span></div></div></section>
-<section id="amtrak" class="screen"><a class="back" href="#transport">‹ Transport</a><div class="detail-hero"><div class="emoji">🚆</div><h2>Amtrak outbound</h2><div class="muted">San Diego → Los Angeles → Seattle</div></div><div class="section card"><div class="kv"><span>Actual spent so far</span><strong>$1,071</strong></div><div class="kv"><span>Per person so far</span><strong>$153</strong></div><div class="kv"><span>Segments purchased</span><strong>San Diego → Los Angeles → Seattle</strong></div><div class="kv"><span>Return to San Diego</span><strong>Not booked yet</strong></div><div class="kv"><span>Purchase date</span><strong>Sep 14, 2026</strong></div><div class="kv"><span>Deadline status</span><span id="amtrak-deadline-badge" class="badge success">Completed</span></div><div class="kv"><span>Purchase</span><strong>One combined group transaction</strong></div><div class="kv"><span>Status</span><span class="badge success">Outbound purchased & confirmed</span></div></div></section>
-<section id="airbnb" class="screen"><a class="back" href="#lodging">‹ Lodging</a><div class="detail-hero"><div class="emoji">🏠</div><h2>Airbnb</h2><div class="muted">Seattle lodging estimate</div></div><div class="section card"><div class="kv"><span>Estimated total</span><strong>$3,000–$5,000</strong></div><div class="kv"><span>Estimated per person</span><strong>~$428.57–$714.29</strong></div><div class="kv"><span>Funding</span><strong>Group-funded</strong></div><div class="kv"><span>Booking deadline</span><strong>TBD</strong></div><div class="kv"><span>Status</span><span class="badge info">Planning</span></div></div></section>
+<section id="amtrak" class="screen"><a class="back" href="#transport">‹ Transport</a><div class="detail-hero"><div class="emoji">🚆</div><h2>Amtrak outbound</h2><div class="muted">San Diego → Los Angeles → Seattle</div></div><div class="section card"><div class="kv"><span>Actual spent so far</span><strong>$1,071</strong></div><div class="kv"><span>Per person so far</span><strong>$153</strong></div><div class="kv"><span>Segments purchased</span><strong>San Diego → Los Angeles → Seattle</strong></div><div class="kv"><span>Return to San Diego</span><strong>Not included in current purchase</strong></div><div class="kv"><span>Purchase date</span><strong>Sep 14, 2026</strong></div><div class="kv"><span>Deadline status</span><span id="amtrak-deadline-badge" class="badge success">Completed</span></div><div class="kv"><span>Purchase</span><strong>One combined group transaction</strong></div><div class="kv"><span>Status</span><span class="badge success">Outbound purchased & confirmed</span></div></div></section>
+<section id="airbnb" class="screen"><a class="back" href="#lodging">‹ Lodging</a><div class="detail-hero"><div class="emoji">🏠</div><h2>Airbnb</h2><div class="muted">Seattle lodging • secured</div></div><div class="section card"><div class="kv"><span>Reservation</span><strong>Booked</strong></div><div class="kv"><span>Final total</span><strong>$3,605</strong></div><div class="kv"><span>Length of stay</span><strong>14 nights</strong></div><div class="kv"><span>Per night</span><strong>$257.50</strong></div><div class="kv"><span>Per traveler</span><strong>$515</strong></div><div class="kv"><span>Funding</span><strong>Group-funded</strong></div><div class="kv"><span>Booking deadline</span><span class="badge success">Completed</span></div><div class="kv"><span>Status</span><span class="badge success">Booked & greenlit</span></div></div></section>
 <section id="planning" class="screen"><a class="back" href="#home">‹ Home</a><div class="titlebar"><div><h2 class="screen-title">Planning</h2><p class="screen-sub">Ideas from the crew for Seattle.</p></div><a class="addplus" href="#add-idea" aria-label="Add a Seattle idea">+</a></div><div id="ideas-list"><div class="card" id="ideas-empty"><strong>No suggestions yet</strong><p class="muted">Everyone can suggest attractions, food, bars, shopping, outdoor activities, events, day trips, or anything else worth checking out.</p><a class="emptybtn" href="#add-idea">+ Add a Seattle idea</a></div></div></section>
 <section id="add-idea" class="screen"><a class="back" href="#planning">‹ Planning</a><h2 class="screen-title">Add a Seattle idea</h2><p class="screen-sub">Share something the group might want to do, see, eat, or visit.</p><div class="card"><div class="field"><label>Idea</label><input id="idea-title" type="text" maxlength="100" placeholder="Example: Pike Place Market"></div><div class="field"><label>Category</label><select id="idea-category"><option>Attractions</option><option>Food</option><option>Bars / Nightlife</option><option>Shopping</option><option>Outdoors</option><option>Events</option><option>Day Trips</option><option>Other</option></select></div><div class="field"><label>Why should we go? (optional)</label><textarea id="idea-notes" maxlength="600" placeholder="Tell the crew why you recommend it."></textarea></div><div class="field"><label>Link (optional)</label><input id="idea-link" type="url" maxlength="500" placeholder="Website, TikTok, Instagram, Maps, etc."></div><div class="field"><label>Estimated cost (optional)</label><input id="idea-cost" type="text" maxlength="80" placeholder="Free, ~$25/person, etc."></div><button id="save-idea" class="primary" type="button">Add suggestion</button><div id="idea-save-msg" class="helper" aria-live="polite">Suggestions are shared with everyone in this trip.</div></div></section>
 <section id="itinerary" class="screen"><a class="back" href="#home">‹ Home</a><div class="titlebar"><div><h2 class="screen-title">Itinerary</h2><p class="screen-sub">Jul 31 – Aug 15, 2027 · confirmed plans only</p></div><a class="addplus" href="#add-plan" aria-label="Add a confirmed plan">+</a></div><div id="itinerary-list"><div class="card" id="itinerary-empty"><strong>No confirmed plans yet</strong><p class="muted">Once the crew agrees on an idea, add it here as part of the official trip itinerary.</p><a class="emptybtn" href="#add-plan">+ Add confirmed plan</a></div></div></section>
 <section id="add-plan" class="screen"><a class="back" href="#itinerary">‹ Itinerary</a><h2 class="screen-title">Add confirmed plan</h2><p class="screen-sub">Add something the group has officially decided to do.</p><div class="card"><div class="field"><label>Plan</label><input id="plan-title" type="text" maxlength="100" placeholder="What are you doing?"></div><div class="field-row"><div class="field"><label>Date</label><input id="plan-date" type="date" min="2027-07-31" max="2027-08-15"></div><div class="field"><label>Time (optional)</label><input id="plan-time" type="time"></div></div><div class="field"><label>Location (optional)</label><input id="plan-location" type="text" maxlength="120" placeholder="Where?"></div><div class="field"><label>Notes</label><textarea id="plan-notes" maxlength="800" placeholder="Cost, meeting point, or anything the crew should know."></textarea></div><button id="save-plan" class="primary" type="button">Add to itinerary</button><div id="plan-save-msg" class="helper" aria-live="polite">Confirmed plans are shared with everyone in this trip.</div></div></section>
-<section id="bookings" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Bookings</h2><p class="screen-sub">Reservations and booking status.</p><a class="tap" href="#booking-turo"><div class="row"><div><strong>🚙 Turo</strong><div class="muted">2018 Dodge Grand Caravan</div></div><span class="badge success">Booked & paid</span></div></a><a class="tap" href="#booking-amtrak"><div class="row"><div><strong>🚆 Amtrak</strong><div class="muted">Outbound secured • return pending</div></div><span id="bookings-amtrak-badge" class="badge success">Purchased</span></div></a><a class="tap" href="#booking-airbnb"><div class="row"><div><strong>🏠 Airbnb</strong><div class="muted">Stay</div></div><span class="badge info">TBD</span></div></a></section>
+<section id="bookings" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Bookings</h2><p class="screen-sub">Reservations and booking status.</p><a class="tap" href="#booking-turo"><div class="row"><div><strong>🚙 Turo</strong><div class="muted">2018 Dodge Grand Caravan</div></div><span class="badge success">Booked & paid</span></div></a><a class="tap" href="#booking-amtrak"><div class="row"><div><strong>🚆 Amtrak</strong><div class="muted">Outbound secured</div></div><span id="bookings-amtrak-badge" class="badge success">Purchased</span></div></a><a class="tap" href="#booking-airbnb"><div class="row"><div><strong>🏠 Airbnb</strong><div class="muted">Seattle stay secured</div></div><span id="bookings-airbnb-badge" class="badge success">Booked</span></div></a></section>
 <section id="booking-turo" class="screen"><a class="back" href="#bookings">‹ Bookings</a><div class="detail-hero"><div class="emoji">🚙</div><h2>Turo</h2><div class="muted">2018 Dodge Grand Caravan</div></div><div class="section card"><div class="kv"><span>Status</span><span class="badge success">Booked & fully paid</span></div><div class="kv"><span>Total</span><strong>$1,440</strong></div><div class="kv"><span>Funding</span><strong>7/7 paid</strong></div><div class="kv"><span>Confirmation</span><strong>Private / add later</strong></div></div></section>
-<section id="booking-amtrak" class="screen"><a class="back" href="#bookings">‹ Bookings</a><div class="detail-hero"><div class="emoji">🚆</div><h2>Amtrak</h2><div class="muted">Round-trip train booking</div></div><div class="section card"><div class="kv"><span>Status</span><strong id="amtrak-booking-display-status">Purchased</strong></div><div class="kv"><span>Target</span><strong>Sep 14, 2026</strong></div><div class="kv"><span>Estimate</span><strong id="amtrak-booking-display-price">$153/person outbound</strong></div><div class="kv"><span>Purchase type</span><strong>Combined group purchase</strong></div><div class="kv"><span>Current coverage</span><strong>Outbound only • return pending</strong></div></div><div class="section card"><div class="field"><label>BOOKING STATUS</label><select id="amtrak-booking-status"><option value="Not purchased">Not purchased</option><option value="Ready to purchase">Ready to purchase</option><option value="Purchased" selected>Purchased</option></select></div><div class="field-row"><div class="field"><label>FINAL TOTAL</label><input id="amtrak-booking-total" type="number" min="0" step="0.01" value="1071" placeholder="Group total"></div><div class="field"><label>PER PERSON</label><input id="amtrak-booking-person" type="number" min="0" step="0.01" value="153" placeholder="Per traveler"></div></div><div class="field"><label>NOTE</label><textarea id="amtrak-booking-note" placeholder="Example: Tickets purchased together">Outbound tickets purchased for San Diego → Los Angeles → Seattle. Return to San Diego is not booked yet; leaving earlier was recommended to protect the connection.</textarea></div><button id="save-amtrak-booking" class="primary-button" type="button">Save Amtrak update</button><div id="amtrak-booking-msg" class="helper" aria-live="polite">Shared with everyone in this trip.</div></div></section>
-<section id="booking-airbnb" class="screen"><a class="back" href="#bookings">‹ Bookings</a><div class="detail-hero"><div class="emoji">🏠</div><h2>Airbnb</h2><div class="muted">Seattle lodging</div></div><div class="section card"><div class="kv"><span>Status</span><strong id="airbnb-booking-display-status">Planning</strong></div><div class="kv"><span>Budget</span><strong id="airbnb-booking-display-price">$3,000–$5,000</strong></div><div class="kv"><span>Deadline</span><strong>TBD</strong></div></div><div class="section card"><div class="field"><label>BOOKING STATUS</label><select id="airbnb-booking-status"><option value="Planning">Planning</option><option value="Ready to book">Ready to book</option><option value="Booked">Booked</option></select></div><div class="field-row"><div class="field"><label>FINAL TOTAL</label><input id="airbnb-booking-total" type="number" min="0" step="0.01" placeholder="Group total"></div><div class="field"><label>PER PERSON</label><input id="airbnb-booking-person" type="number" min="0" step="0.01" placeholder="Per traveler"></div></div><div class="field"><label>NOTE</label><textarea id="airbnb-booking-note" placeholder="Example: Lodging booked and fully funded"></textarea></div><button id="save-airbnb-booking" class="primary-button" type="button">Save Airbnb update</button><div id="airbnb-booking-msg" class="helper" aria-live="polite">Shared with everyone in this trip.</div></div></section>
+<section id="booking-amtrak" class="screen"><a class="back" href="#bookings">‹ Bookings</a><div class="detail-hero"><div class="emoji">🚆</div><h2>Amtrak</h2><div class="muted">Round-trip train booking</div></div><div class="section card"><div class="kv"><span>Status</span><strong id="amtrak-booking-display-status">Purchased</strong></div><div class="kv"><span>Target</span><strong>Sep 14, 2026</strong></div><div class="kv"><span>Estimate</span><strong id="amtrak-booking-display-price">$153/person outbound</strong></div><div class="kv"><span>Purchase type</span><strong>Combined group purchase</strong></div><div class="kv"><span>Current coverage</span><strong>Outbound purchase secured</strong></div></div><div class="section card"><div class="field"><label>BOOKING STATUS</label><select id="amtrak-booking-status"><option value="Not purchased">Not purchased</option><option value="Ready to purchase">Ready to purchase</option><option value="Purchased" selected>Purchased</option></select></div><div class="field-row"><div class="field"><label>FINAL TOTAL</label><input id="amtrak-booking-total" type="number" min="0" step="0.01" value="1071" placeholder="Group total"></div><div class="field"><label>PER PERSON</label><input id="amtrak-booking-person" type="number" min="0" step="0.01" value="153" placeholder="Per traveler"></div></div><div class="field"><label>NOTE</label><textarea id="amtrak-booking-note" placeholder="Example: Tickets purchased together">Outbound tickets purchased for San Diego → Los Angeles → Seattle. This purchase covers the outbound journey.</textarea></div><button id="save-amtrak-booking" class="primary-button" type="button">Save Amtrak update</button><div id="amtrak-booking-msg" class="helper" aria-live="polite">Shared with everyone in this trip.</div></div></section>
+<section id="booking-airbnb" class="screen"><a class="back" href="#bookings">‹ Bookings</a><div class="detail-hero"><div class="emoji">🏠</div><h2>Airbnb</h2><div class="muted">Seattle lodging</div></div><div class="section card"><div class="kv"><span>Status</span><strong id="airbnb-booking-display-status">Booked</strong></div><div class="kv"><span>Budget</span><strong id="airbnb-booking-display-price">Actual cost not entered</strong></div><div class="kv"><span>Deadline</span><span class="badge success">Completed</span></div></div><div class="section card"><div class="field"><label>BOOKING STATUS</label><select id="airbnb-booking-status"><option value="Planning">Planning</option><option value="Ready to book">Ready to book</option><option value="Booked" selected>Booked</option></select></div><div class="field-row"><div class="field"><label>FINAL TOTAL</label><input id="airbnb-booking-total" type="number" min="0" step="0.01" placeholder="Group total"></div><div class="field"><label>PER PERSON</label><input id="airbnb-booking-person" type="number" min="0" step="0.01" placeholder="Per traveler"></div></div><div class="field"><label>NOTE</label><textarea id="airbnb-booking-note" placeholder="Example: Lodging booked and fully funded">Airbnb secured. Seattle lodging is booked and the core trip is greenlit.</textarea></div><button id="save-airbnb-booking" class="primary-button" type="button">Save Airbnb update</button><div id="airbnb-booking-msg" class="helper" aria-live="polite">Shared with everyone in this trip.</div></div></section>
 <section id="voting" class="screen"><a class="back" href="#home">‹ Home</a><div class="titlebar"><div><h2 class="screen-title">Voting</h2><p class="screen-sub">Create polls and vote as a crew.</p></div><a class="addplus" href="#add-poll" aria-label="Create a poll">+</a></div><div id="polls-list"><div class="card"><strong>No polls yet</strong><p class="muted">Create the first group decision when you are ready.</p><a class="emptybtn" href="#add-poll">+ Create a poll</a></div></div></section>
 <section id="add-poll" class="screen"><a class="back" href="#voting">‹ Voting</a><h2 class="screen-title">Create a poll</h2><p class="screen-sub">Put a group decision up for a vote.</p><div class="card"><div class="field"><label>Question</label><input id="poll-question" type="text" maxlength="140" placeholder="What should the group decide?"></div><div class="field"><label>Option 1</label><input id="poll-option-1" type="text" maxlength="100" placeholder="First choice"></div><div class="field"><label>Option 2</label><input id="poll-option-2" type="text" maxlength="100" placeholder="Second choice"></div><div class="field"><label>Option 3 (optional)</label><input id="poll-option-3" type="text" maxlength="100" placeholder="Third choice"></div><div class="field"><label>Notes (optional)</label><textarea id="poll-notes" maxlength="600" placeholder="Anything travelers should know before voting."></textarea></div><button id="save-poll" class="primary" type="button">Create poll</button><div id="poll-save-msg" class="helper" aria-live="polite">Each traveler gets one vote per poll and can change it later.</div></div></section>
-<section id="deadlines" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Deadlines</h2><p class="screen-sub">2 complete • 1 upcoming</p><div class="card"><div class="row"><div class="row-start"><div class="check">✓</div><div><strong>Turo car rental</strong><div class="muted">Completed • fully paid</div></div></div><span class="badge success">Done</span></div></div><div class="card" id="amtrak-deadline-card"><div class="row"><div class="row-start"><div class="check">✓</div><div><strong>Buy Amtrak tickets</strong><div class="muted" id="amtrak-deadline-text">Completed • Sep 14, 2026</div></div></div><span id="amtrak-deadline-status" class="badge success">Done</span></div></div><div class="card"><div class="row"><div><strong>Book Airbnb</strong><div class="muted">Date TBD</div></div><span class="badge pending">Upcoming</span></div></div></section>
-<section id="traveler-1" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T1</div><h2 data-traveler-name="1">Traveler 1</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 1.</p><div class="row-edit"><input id="traveler-name-input-1" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="1">Save</button></div><div id="traveler-name-msg-1" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-2" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T2</div><h2 data-traveler-name="2">Traveler 2</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 2.</p><div class="row-edit"><input id="traveler-name-input-2" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="2">Save</button></div><div id="traveler-name-msg-2" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-3" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T3</div><h2 data-traveler-name="3">Traveler 3</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 3.</p><div class="row-edit"><input id="traveler-name-input-3" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="3">Save</button></div><div id="traveler-name-msg-3" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-4" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T4</div><h2 data-traveler-name="4">Traveler 4</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 4.</p><div class="row-edit"><input id="traveler-name-input-4" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="4">Save</button></div><div id="traveler-name-msg-4" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-5" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T5</div><h2 data-traveler-name="5">Traveler 5</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 5.</p><div class="row-edit"><input id="traveler-name-input-5" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="5">Save</button></div><div id="traveler-name-msg-5" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-6" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T6</div><h2 data-traveler-name="6">Traveler 6</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 6.</p><div class="row-edit"><input id="traveler-name-input-6" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="6">Save</button></div><div id="traveler-name-msg-6" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section><section id="traveler-7" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T7</div><h2 data-traveler-name="7">Traveler 7</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 7.</p><div class="row-edit"><input id="traveler-name-input-7" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="7">Save</button></div><div id="traveler-name-msg-7" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured • return pending</strong></div><div class="kv"><span>Airbnb</span><strong>Estimate TBD</strong></div></div></section>
+<section id="deadlines" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Deadlines</h2><p class="screen-sub">3 complete • all major booking deadlines finished</p><div class="card"><div class="row"><div class="row-start"><div class="check">✓</div><div><strong>Turo car rental</strong><div class="muted">Completed • fully paid</div></div></div><span class="badge success">Done</span></div></div><div class="card" id="amtrak-deadline-card"><div class="row"><div class="row-start"><div class="check">✓</div><div><strong>Buy Amtrak tickets</strong><div class="muted" id="amtrak-deadline-text">Completed • Sep 14, 2026</div></div></div><span id="amtrak-deadline-status" class="badge success">Done</span></div></div><div class="card" id="airbnb-deadline-card"><div class="row"><div class="row-start"><div class="check">✓</div><div><strong>Book Airbnb</strong><div class="muted" id="airbnb-deadline-text">Completed • Dec 2026</div></div></div><span id="airbnb-deadline-status" class="badge success">Done</span></div></div></section>
+<section id="traveler-1" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T1</div><h2 data-traveler-name="1">Traveler 1</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 1.</p><div class="row-edit"><input id="traveler-name-input-1" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="1">Save</button></div><div id="traveler-name-msg-1" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-2" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T2</div><h2 data-traveler-name="2">Traveler 2</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 2.</p><div class="row-edit"><input id="traveler-name-input-2" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="2">Save</button></div><div id="traveler-name-msg-2" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-3" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T3</div><h2 data-traveler-name="3">Traveler 3</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 3.</p><div class="row-edit"><input id="traveler-name-input-3" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="3">Save</button></div><div id="traveler-name-msg-3" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-4" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T4</div><h2 data-traveler-name="4">Traveler 4</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 4.</p><div class="row-edit"><input id="traveler-name-input-4" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="4">Save</button></div><div id="traveler-name-msg-4" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-5" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T5</div><h2 data-traveler-name="5">Traveler 5</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 5.</p><div class="row-edit"><input id="traveler-name-input-5" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="5">Save</button></div><div id="traveler-name-msg-5" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-6" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T6</div><h2 data-traveler-name="6">Traveler 6</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 6.</p><div class="row-edit"><input id="traveler-name-input-6" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="6">Save</button></div><div id="traveler-name-msg-6" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section><section id="traveler-7" class="screen"><a class="back" href="#travelers">‹ Travelers</a><div class="detail-hero"><div class="avatar">T7</div><h2 data-traveler-name="7">Traveler 7</h2><div class="muted">Confirmed traveler</div></div><div class="section card name-editor"><strong>Your name</strong><p class="muted">Add or change the name shown for Traveler 7.</p><div class="row-edit"><input id="traveler-name-input-7" type="text" maxlength="32" placeholder="Enter your name" autocomplete="name"><button class="save-name" type="button" data-save-traveler="7">Save</button></div><div id="traveler-name-msg-7" class="saved-msg" aria-live="polite"></div></div><div class="section card"><div class="kv"><span>Status</span><strong>Confirmed</strong></div><div class="kv"><span>Turo share</span><span class="badge success">Paid</span></div><div class="kv"><span>Amtrak</span><strong>Outbound secured</strong></div><div class="kv"><span>Airbnb</span><strong>$515 share • booked</strong></div></div></section>
 <section id="more" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">More</h2><p class="screen-sub">Everything else for the trip.</p><div class="grid2"><a class="tap quick" href="#planning"><div class="emoji">💡</div><div><strong>Planning</strong><br><span>Seattle ideas</span></div></a><a class="tap quick" href="#bookings"><div class="emoji">🎟️</div><div><strong>Bookings</strong><br><span>Reservations</span></div></a><a class="tap quick" href="#voting"><div class="emoji">🗳️</div><div><strong>Voting</strong><br><span>Group polls</span></div></a><a class="tap quick" href="#deadlines"><div class="emoji">⏰</div><div><strong>Deadlines</strong><br><span>Important dates</span></div></a><a class="tap quick" href="#settings"><div class="emoji">⚙️</div><div><strong>Settings</strong><br><span>Trip details</span></div></a></div></section>
 
 <section id="manage-expenses" class="screen">
@@ -528,7 +504,7 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
 <section id="settings" class="screen"><a class="back" href="#home">‹ Home</a><h2 class="screen-title">Trip settings</h2><p class="screen-sub" id="settings-trip-name">Seattle 2027</p>
 <div class="card"><div class="theme-row"><div class="theme-copy"><strong>🌙 Dark mode</strong><span>Switch TripCrew to a darker theme.</span></div><label class="theme-switch" for="dark-toggle" aria-label="Toggle dark mode"></label></div></div>
 <div style="height:10px"></div>
-<div class="card"><div class="theme-row"><div class="theme-copy"><strong>🎃 Halloween mode</strong><span>Seasonal orange-and-purple TripCrew theme. Auto-enabled during October.</span></div><label class="halloween-switch" for="halloween-toggle" aria-label="Toggle Halloween mode"></label></div></div>
+<div class="card"><div class="theme-row"><div class="theme-copy"><strong>🌦️ Automatic seasonal theme</strong><span id="season-setting-copy">TripCrew changes with Winter, Spring, Summer and Fall automatically. October gets a Halloween variation.</span></div><label class="season-switch" for="season-toggle" aria-label="Toggle automatic seasonal themes"></label></div></div>
 <div style="height:10px"></div>
 <div class="card"><div class="kv"><span>Destination</span><strong id="settings-destination">Seattle, WA</strong></div><div class="kv"><span>Dates</span><strong id="settings-dates">Jul 31–Aug 15, 2027</strong></div><div class="kv"><span>Travelers</span><strong id="settings-travelers">7</strong></div><div class="kv"><span>Access</span><strong>Private trip • code protected</strong></div><div class="kv"><span>Your role</span><strong id="settings-role">Member</strong></div></div>
 <div class="section manage-grid"><a class="manage-card" href="#create-trip"><strong>➕ Create another trip</strong><small>Give another group its own private code.</small></a><button id="switch-trip-button" class="manage-card" type="button" style="text-align:left"><strong>🔄 Switch / join trip</strong><small>Enter a different trip code.</small></button><a class="manage-card" href="#activity"><strong>📣 Activity feed</strong><small>See recent changes.</small></a><a class="manage-card" href="#manage-expenses"><strong>💰 Budget manager</strong><small>Update estimates and actual costs.</small></a><a id="owner-admin-link" class="manage-card owner-only-link" href="#admin-panel" hidden><strong>🔐 Owner admin panel</strong><small>Password-protected security and trip controls.</small></a></div>
@@ -571,25 +547,42 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
 </section>
 <script>
 (function () {
-  // Halloween mode: auto-on during October unless the user has chosen a preference.
-  (function setupHalloweenMode(){
-    var toggle=document.getElementById('halloween-toggle');
+  // Automatic seasonal theme engine. Uses the device calendar and requires no future GitHub update.
+  (function setupSeasonalMode(){
+    var toggle=document.getElementById('season-toggle');
     if(!toggle) return;
     var saved=null;
-    try{ saved=localStorage.getItem('tripcrew_halloween_mode'); }catch(e){}
-    var now=new Date();
-    var october=(now.getMonth()===9);
-    var enabled=saved===null ? october : saved==='1';
-    toggle.checked=enabled;
-    document.body.classList.toggle('halloween-mode',enabled);
+    try{ saved=localStorage.getItem('tripcrew_seasonal_mode'); }catch(e){}
+    var enabled=saved===null ? true : saved==='1';
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta && enabled) meta.setAttribute('content','#17101f');
+    var sidebar=document.querySelector('.desktop-sidebar');
+    function seasonForDate(d){
+      var m=d.getMonth();
+      if(m===9) return {key:'halloween',title:'🎃 TripCrew Halloween Edition',sub:'October mode is automatic — same secured Seattle trip.',icons:'🦇 ✦ 👻',label:'🎃 Halloween Edition',theme:'#17101f'};
+      if(m===11 || m===0 || m===1) return {key:'winter',title:'❄️ TripCrew Winter Edition',sub:'Seattle is secured. Winter countdown mode is on.',icons:'❄️ ✦ ☕',label:'❄️ Winter Edition',theme:'#0f172a'};
+      if(m>=2 && m<=4) return {key:'spring',title:'🌸 TripCrew Spring Edition',sub:'The trip is getting closer — TripCrew changed with the season.',icons:'🌸 ✦ 🌿',label:'🌸 Spring Edition',theme:'#14532d'};
+      if(m>=5 && m<=7) return {key:'summer',title:'☀️ TripCrew Summer Edition',sub:'Seattle season is here — keep the countdown ticking.',icons:'☀️ ✦ 🌊',label:'☀️ Summer Edition',theme:'#0e7490'};
+      return {key:'fall',title:'🍂 TripCrew Fall Edition',sub:'Autumn countdown mode is on for the secured Seattle trip.',icons:'🍂 ✦ 🍁',label:'🍂 Fall Edition',theme:'#7c2d12'};
+    }
+    function applySeason(){
+      var data=seasonForDate(new Date());
+      document.body.classList.remove('seasonal-mode','season-winter','season-spring','season-summer','season-fall','season-halloween');
+      toggle.checked=enabled;
+      if(!enabled){ if(meta) meta.setAttribute('content','#0f172a'); return; }
+      document.body.classList.add('seasonal-mode','season-'+data.key);
+      var title=document.getElementById('season-title'),sub=document.getElementById('season-subtitle'),icons=document.getElementById('season-icons');
+      if(title) title.textContent=data.title; if(sub) sub.textContent=data.sub; if(icons) icons.textContent=data.icons;
+      if(sidebar) sidebar.setAttribute('data-season-label',data.label);
+      if(meta) meta.setAttribute('content',data.theme);
+    }
+    applySeason();
     toggle.addEventListener('change',function(){
-      var on=toggle.checked;
-      document.body.classList.toggle('halloween-mode',on);
-      try{ localStorage.setItem('tripcrew_halloween_mode',on?'1':'0'); }catch(e){}
-      if(meta) meta.setAttribute('content',on?'#17101f':'#0f172a');
+      enabled=toggle.checked;
+      try{ localStorage.setItem('tripcrew_seasonal_mode',enabled?'1':'0'); }catch(e){}
+      applySeason();
     });
+    // Re-evaluate occasionally so a long-open tab can cross into a new month/season.
+    window.setInterval(applySeason, 21600000);
   })();
 
   function byId(id) { return document.getElementById(id); }
@@ -622,18 +615,22 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
     });
   }
 
-  // Amtrak deadline is complete; Airbnb is now the next outstanding booking deadline.
-  function updateAmtrakDeadline() {
+  // Core trip booking deadlines are now complete.
+  function updateCoreDeadlines() {
     var home = byId('home-amtrak-deadline');
-    if (home) home.innerText = 'Airbnb is next • Date TBD';
+    if (home) home.innerText = 'All major booking deadlines complete • Ready to go';
     var text = byId('amtrak-deadline-text');
     if (text) text.innerText = 'Completed • Sep 14, 2026';
     var statusEl = byId('amtrak-deadline-status');
     if (statusEl) { statusEl.innerText = 'Done'; statusEl.className = 'badge success'; }
     var detail = byId('amtrak-deadline-badge');
     if (detail) { detail.innerText = 'Completed'; detail.className = 'badge success'; }
+    var airbnbText = byId('airbnb-deadline-text');
+    if (airbnbText) airbnbText.innerText = 'Completed • Dec 2026';
+    var airbnbStatus = byId('airbnb-deadline-status');
+    if (airbnbStatus) { airbnbStatus.innerText = 'Done'; airbnbStatus.className = 'badge success'; }
   }
-  updateAmtrakDeadline();
+  updateCoreDeadlines();
 
   // Traveler display helpers. Shared names are loaded from Supabase after private access is verified.
   function nodesWithTraveler(i) {
@@ -963,6 +960,15 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
         badge.className = 'badge ' + ((status === 'Purchased' || status === 'Booked') ? 'success' : (status.indexOf('Ready') === 0 ? 'info' : 'pending'));
       }
 
+      if (key === 'airbnb' && status === 'Booked') {
+        var airbnbDeadlineText = document.getElementById('airbnb-deadline-text');
+        var airbnbDeadlineStatus = document.getElementById('airbnb-deadline-status');
+        var homeReady = document.getElementById('home-amtrak-deadline');
+        if (airbnbDeadlineText) airbnbDeadlineText.textContent = 'Completed';
+        if (airbnbDeadlineStatus) { airbnbDeadlineStatus.textContent = 'Done'; airbnbDeadlineStatus.className = 'badge success'; }
+        if (homeReady) homeReady.textContent = 'All major booking deadlines complete • Ready to go';
+      }
+
       if (key === 'amtrak' && status === 'Purchased') {
         var deadlineText = document.getElementById('amtrak-deadline-text');
         var deadlineStatus = document.getElementById('amtrak-deadline-status');
@@ -971,7 +977,7 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
         if (deadlineText) deadlineText.textContent = 'Completed';
         if (deadlineStatus) { deadlineStatus.textContent = 'Done'; deadlineStatus.className = 'badge success'; }
         if (detailBadge) { detailBadge.textContent = 'Done'; detailBadge.className = 'badge success'; }
-        if (homeDeadline) homeDeadline.textContent = 'Airbnb is next • Date TBD';
+        if (homeDeadline) homeDeadline.textContent = 'All major booking deadlines complete • Ready to go';
       }
     }
 
@@ -1073,7 +1079,7 @@ body.halloween-mode:has(#dark-toggle:checked) .halloween-banner strong{color:#fe
     async function loadExpenses() {
       if(!currentTripId)return;
       var q=await client.from('expense_items').select('id,title,category,estimate_low,estimate_high,actual_total,note,created_by,created_at').eq('trip_id',currentTripId).order('created_at',{ascending:true});
-      if(q.error){console.error(q.error);return;} expenseItems=q.data||[]; if(!expenseItems.length && isTripAdmin){var seed=[{title:'Turo',category:'Transport',estimate_low:1440,estimate_high:1440,actual_total:1440,note:'Paid & booked'},{title:'Amtrak',category:'Transport',estimate_low:1505,estimate_high:1680,actual_total:1071,note:'$1,071 spent so far for San Diego → Los Angeles → Seattle. Return to San Diego not booked yet.'},{title:'Airbnb',category:'Lodging',estimate_low:3000,estimate_high:5000,actual_total:null,note:'Planning estimate'},{title:'Food',category:'Food',estimate_low:3000,estimate_high:4500,actual_total:null,note:'Two grocery runs plus selective dining out'}].map(function(x){return Object.assign({trip_id:currentTripId,created_by:currentUserId},x);});var s=await client.from('expense_items').insert(seed);if(!s.error)return loadExpenses();} renderExpenses();
+      if(q.error){console.error(q.error);return;} expenseItems=q.data||[]; if(!expenseItems.length && isTripAdmin){var seed=[{title:'Turo',category:'Transport',estimate_low:1440,estimate_high:1440,actual_total:1440,note:'Paid & booked'},{title:'Amtrak',category:'Transport',estimate_low:1505,estimate_high:1680,actual_total:1071,note:'$1,071 spent so far for San Diego → Los Angeles → Seattle. Return to San Diego not booked yet.'},{title:'Airbnb',category:'Lodging',estimate_low:3605,estimate_high:3605,actual_total:3605,note:'Booked for 14 nights • $3,605 total • $515 per traveler'},{title:'Food',category:'Food',estimate_low:3000,estimate_high:4500,actual_total:null,note:'Two grocery runs plus selective dining out'}].map(function(x){return Object.assign({trip_id:currentTripId,created_by:currentUserId},x);});var s=await client.from('expense_items').insert(seed);if(!s.error)return loadExpenses();} renderExpenses();
     }
     function renderExpenses(){
       var list=document.getElementById('expense-manager-list'), summary=document.getElementById('expense-summary'); if(!list||!summary)return;
